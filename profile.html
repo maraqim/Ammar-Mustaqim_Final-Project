@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil — Karcis Layar</title>
+  <meta name="description" content="Profil pembuat katalog film Karcis Layar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="halaman-profil">
+
+  <header class="topbar">
+    <a href="index.html" class="logo" aria-label="Karcis Layar, ke beranda">
+      <span class="logo-mark">★</span> KARCIS<span>LAYAR</span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="menu" class="menu" aria-label="Navigasi utama">
+      <a href="index.html#beranda" class="nav-link">Beranda</a>
+      <a href="index.html#katalog" class="nav-link">Katalog</a>
+      <a href="index.html#watchlist" class="nav-link">Watchlist <b id="badge-watch" class="badge">0</b></a>
+      <a href="profile.html" class="nav-link aktif">Profil</a>
+      <button id="tema-btn" class="tema-btn" aria-pressed="false">
+        <span id="tema-ikon">☾</span> <span id="tema-teks">Jam Malam</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bagian profil-atas">
+      <div class="id-card">
+<div class="foto">
+  <img src="img/foto.jpg" alt="Foto Ammar Mustaqim">
+</div>
+        <div class="id-teks">
+          <p class="stempel">Kartu anggota · Penonton tetap</p>
+          <h1>Ammar Mustaqim</h1>
+          <p class="id-detail">Mahasiswa D3 Sistem Informasi · UPN “Veteran” Jakarta</p>
+          <p class="id-detail">Mentee Study Club Web Basic · KSM Veterantech</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <div class="bagian-kepala">
+        <h2>Tentang Saya</h2>
+      </div>
+      <div class="dua-kolom">
+        <article>
+          <p>
+            Halo! Saya penonton film yang percaya bahwa satu film bagus bisa memperbaiki satu minggu yang buruk.
+            Website ini saya buat sebagai Final Project Study Club Web Basic, sekaligus tempat menyimpan
+            film-film yang ingin saya rekomendasikan ke teman.
+          </p>
+          <p>
+            Tema karcis bioskop saya pilih karena nostalgia: antre beli tiket, sobekan kertas di tangan,
+            lalu lampu mati. Saya ingin sensasi itu terasa juga di layar.
+          </p>
+        </article>
+        <aside>
+          <h3>Yang saya pelajari</h3>
+          <ul class="skill">
+            <li><span>HTML Semantik</span><i style="--p:85%"></i></li>
+            <li><span>CSS &amp; Responsif</span><i style="--p:75%"></i></li>
+            <li><span>JavaScript DOM</span><i style="--p:65%"></i></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bagian bagian-gelap">
+      <div class="bagian-kepala">
+        <h2>Selera Film</h2>
+        <p class="sub">Klik kartu untuk membaliknya.</p>
+      </div>
+      <div class="selera">
+        <button class="balik" aria-label="Balik kartu genre favorit">
+          <span class="depan">Genre favorit</span>
+          <span class="belakang">Drama &amp; Kriminal</span>
+        </button>
+        <button class="balik" aria-label="Balik kartu film terakhir">
+          <span class="depan">Terakhir ditonton</span>
+          <span class="belakang">The Godfather</span>
+        </button>
+        <button class="balik" aria-label="Balik kartu sutradara favorit">
+          <span class="depan">Sutradara favorit</span>
+          <span class="belakang">Francis Ford Coppola</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <div class="bagian-kepala">
+        <h2>Kotak Saran</h2>
+        <p class="sub">Punya rekomendasi film? Tulis di sini, langsung muncul di papan di bawah.</p>
+      </div>
+      <div class="dua-kolom">
+        <form id="form-saran" class="form-saran" novalidate>
+          <label class="field">
+            <span>Nama</span>
+            <input type="text" id="s-nama" placeholder="Namamu">
+            <small class="galat" id="e-nama"></small>
+          </label>
+          <label class="field">
+            <span>Judul film</span>
+            <input type="text" id="s-judul" placeholder="Film yang kamu rekomendasikan">
+            <small class="galat" id="e-judul"></small>
+          </label>
+          <label class="field">
+            <span>Alasan (min. 10 karakter)</span>
+            <textarea id="s-alasan" rows="3" placeholder="Kenapa film ini harus ditonton?"></textarea>
+            <small class="galat" id="e-alasan"></small>
+          </label>
+          <button type="submit" class="btn btn-merah">Kirim saran</button>
+        </form>
+
+        <div>
+          <h3>Papan saran</h3>
+          <ul id="papan" class="papan">
+            <li class="papan-kosong">Belum ada saran. Jadilah yang pertama!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Karcis Layar · Final Project Study Club Web Basic · KSM Veterantech UPNVJ</p>
+    <p class="footer-kecil">Dibuat dengan HTML, CSS, dan JavaScript murni.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

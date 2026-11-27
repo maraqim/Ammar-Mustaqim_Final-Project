@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karcis Layar — Katalog Film Pilihan</title>
+  <meta name="description" content="Katalog film pribadi bergaya karcis bioskop jadul.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="logo" aria-label="Karcis Layar, ke beranda">
+      <span class="logo-mark">★</span> KARCIS<span>LAYAR</span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="menu" class="menu" aria-label="Navigasi utama">
+      <a href="index.html#beranda" class="nav-link">Beranda</a>
+      <a href="index.html#katalog" class="nav-link">Katalog</a>
+      <a href="index.html#watchlist" class="nav-link">Watchlist <b id="badge-watch" class="badge">0</b></a>
+      <a href="profile.html" class="nav-link">Profil</a>
+      <button id="tema-btn" class="tema-btn" aria-pressed="false">
+        <span id="tema-ikon">☾</span> <span id="tema-teks">Jam Malam</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- BERANDA -->
+    <section id="beranda" class="hero">
+      <div class="hero-isi">
+        <p class="stempel">Pertunjukan malam ini · Kursi bebas</p>
+        <h1>Malam ini<br>nonton <em>apa?</em></h1>
+        <p class="hero-teks">
+          Kumpulan film yang menurut saya layak ditonton, dari layar tancep sampai bioskop modern.
+          Cari, saring, simpan ke daftar tonton, atau serahkan pilihan ke undian.
+        </p>
+        <div class="hero-aksi">
+          <a href="#katalog" class="btn btn-merah">Lihat katalog</a>
+          <button id="btn-acak" class="btn btn-garis">🎲 Acak film</button>
+        </div>
+        <ul class="statistik" aria-label="Statistik katalog">
+          <li><strong id="stat-film">0</strong> film</li>
+          <li><strong id="stat-genre">0</strong> genre</li>
+          <li><strong id="stat-rata">0</strong> skor rata-rata</li>
+        </ul>
+      </div>
+
+      <div class="hero-karcis" aria-hidden="true">
+        <div class="karcis-besar">
+          <p class="k-atas">ADMIT ONE</p>
+          <p class="k-judul">KARCIS<br>LAYAR</p>
+          <p class="k-bawah">NO. <span id="nomor-karcis">0001</span></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pita" aria-hidden="true">
+      <div class="pita-isi" id="pita-isi"></div>
+    </div>
+
+    <!-- KATALOG -->
+    <section id="katalog" class="bagian">
+      <div class="bagian-kepala">
+        <h2>Katalog Film</h2>
+        <p class="sub">Ketik judul atau pilih genre. Klik karcis untuk lihat detailnya.</p>
+      </div>
+
+      <form class="kontrol" id="kontrol" role="search" onsubmit="return false">
+        <label class="field">
+          <span>Cari judul</span>
+          <input type="search" id="cari" placeholder="mis. Parasite" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Urutkan</span>
+          <select id="urut">
+            <option value="skor">Skor tertinggi</option>
+            <option value="tahun-baru">Tahun terbaru</option>
+            <option value="tahun-lama">Tahun terlama</option>
+            <option value="judul">Judul A–Z</option>
+          </select>
+        </label>
+      </form>
+
+      <div class="chips" id="chips" role="group" aria-label="Filter genre"></div>
+
+      <p class="hasil" id="hasil" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <p class="kosong" id="kosong" hidden>Tidak ada karcis yang cocok. Coba kata kunci lain.</p>
+    </section>
+
+    <!-- WATCHLIST -->
+    <section id="watchlist" class="bagian bagian-gelap">
+      <div class="bagian-kepala">
+        <h2>Daftar Tonton</h2>
+        <p class="sub">Film yang kamu simpan. Tersimpan otomatis di browser.</p>
+      </div>
+      <div class="grid" id="grid-watch"></div>
+      <p class="kosong" id="watch-kosong">Belum ada film. Tekan tombol “+ Simpan” di karcis mana saja.</p>
+      <button id="btn-kosongkan" class="btn btn-garis btn-terang" hidden>Kosongkan daftar</button>
+    </section>
+
+  </main>
+
+  <dialog id="detail" class="detail">
+    <form method="dialog"><button class="tutup" aria-label="Tutup detail">✕</button></form>
+    <div id="detail-isi"></div>
+  </dialog>
+
+  <footer class="footer">
+    <p>© 2026 Karcis Layar · Final Project Study Club Web Basic · KSM Veterantech UPNVJ</p>
+    <p class="footer-kecil">Poster dibuat murni dengan CSS. Data film dikurasi pribadi.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
